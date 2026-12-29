@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { Coin, Markets } from "@/lib/crypto";
+import { formatTime } from "@/lib/dates";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/locales";
 import { CoinSearch } from "./coin-search";
-import { formatChange, formatPrice, formatTime } from "./format";
+import { formatChange, formatPrice } from "./format";
 import { MAX_COINS, forgetCoins, saveCoins, useSavedCoins } from "./saved-coins";
 import { Sparkline } from "./sparkline";
 

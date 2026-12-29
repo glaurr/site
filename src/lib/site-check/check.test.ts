@@ -84,7 +84,11 @@ describe("checkSite", () => {
       site({ https: "certificate", http: "certificate" }),
     );
 
-    expect(report).toMatchObject({ grade: "F", status: null });
+    expect(report).toMatchObject({
+      grade: "F",
+      status: null,
+      https: "certificate",
+    });
     expect(resultOf(report, "https")).toBe("fail");
     expect(resultOf(report, "redirect")).toBe("pass");
   });

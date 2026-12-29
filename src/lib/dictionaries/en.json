@@ -62,6 +62,80 @@
         "resetDone": "List reset to the top 10.",
         "empty": "Your list is empty. Search for a coin above to add it.",
         "unavailable": "No price right now"
+      },
+      "siteChecker": {
+        "title": "Site checker",
+        "summary": "Enter a website and get a security grade, with what to fix and how.",
+        "label": "Website address",
+        "placeholder": "example.com",
+        "submit": "Check",
+        "submitting": "Checking",
+        "hint": "Checks the home page. No account needed.",
+        "checking": "Checking {host}. This can take up to 10 seconds.",
+        "done": "{host}: grade {grade}.",
+        "gradeFor": "Grade for {host}",
+        "checkedAt": "Checked",
+        "movedTo": "The address leads to {host}, so that page was graded.",
+        "errorPage": "The site answered with error {status}, so this may describe an error page and not the real site.",
+        "noPage": "No page could be loaded safely, so only these checks ran.",
+        "passed": "Already in place",
+        "header": "Header to send",
+        "results": {
+          "warn": "Improve",
+          "fail": "Fix"
+        },
+        "note": "Reads only what the home page sends before its content. A good grade is not a full security audit. Results are kept for 10 minutes.",
+        "errors": {
+          "invalid": "Enter a website address, such as example.com. IP addresses can't be checked.",
+          "bot": "This looked like an automated request, so it was refused. Reload the page and try again.",
+          "limited": "Too many checks. Try again {when}.",
+          "limitedNoTime": "Too many checks. Wait a few minutes and try again.",
+          "busy": "The checker is busy. Try again in a few seconds.",
+          "unreachable": "{host} did not answer. Check the spelling, or try again later.",
+          "redirects": "{host} redirects too many times, or to an address that can't be checked.",
+          "timeout": "{host} took too long to answer.",
+          "failed": "The check did not work. Check your connection and try again."
+        },
+        "checks": {
+          "https": {
+            "title": "HTTPS",
+            "warn": "The certificate expires {when}. Renew it before browsers start showing a warning.",
+            "fail": "The site does not work over https, so anyone on the same network can read or change what visitors see.",
+            "certificate": "The certificate is expired, not trusted, or made for another address. Browsers warn visitors away."
+          },
+          "redirect": {
+            "title": "Redirect to HTTPS",
+            "fail": "Visitors who arrive over http stay there. Send them to the https address."
+          },
+          "hsts": {
+            "title": "Always HTTPS (HSTS)",
+            "warn": "Browsers are told to always use https, but for less than 180 days. Use a longer time.",
+            "fail": "Browsers are not told to always use https, so a first visit over http can be intercepted."
+          },
+          "csp": {
+            "title": "Content Security Policy",
+            "warn": "There is a policy, but it only reports, does not cover scripts, or still allows inline scripts.",
+            "fail": "Nothing limits which scripts may run. Start with a policy that only reports, because a strict one can break the site."
+          },
+          "nosniff": {
+            "title": "File type guessing",
+            "fail": "Browsers may guess file types, and run an uploaded file as a script."
+          },
+          "framing": {
+            "title": "Framing",
+            "fail": "Any site can show this one inside a frame and trick visitors into clicking on it."
+          },
+          "referrer": {
+            "title": "Referrer policy",
+            "warn": "No policy is set. Modern browsers have a safe default, but older ones share full addresses with other sites.",
+            "fail": "The policy shares full addresses with other sites, including anything private in them."
+          },
+          "cookies": {
+            "title": "Cookies",
+            "warn": "Some cookies can be read by scripts, or don't say when other sites may send them. Add HttpOnly and SameSite where possible.",
+            "fail": "Some cookies can be sent without encryption. Add Secure to all of them."
+          }
+        }
       }
     }
   },

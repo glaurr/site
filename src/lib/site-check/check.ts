@@ -20,6 +20,7 @@ export type SiteReport = {
   finalHost: string;
   status: number | null;
   checkedAt: string;
+  https: SiteFacts["https"];
   certificateDays: number | null;
   grade: Grade;
   findings: Finding[];
@@ -64,6 +65,7 @@ export async function checkSite(
     finalHost: last ? new URL(last.url).hostname : host,
     status: last?.status ?? null,
     checkedAt: new Date(now).toISOString(),
+    https: facts.https,
     certificateDays,
     ...gradeSite(facts),
   };

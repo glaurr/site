@@ -62,6 +62,80 @@
         "resetDone": "Lista a revenit la top 10.",
         "empty": "Lista ta e goală. Caută mai sus o monedă ca s-o adaugi.",
         "unavailable": "Fără preț momentan"
+      },
+      "siteChecker": {
+        "title": "Verificare site",
+        "summary": "Scrie adresa unui site și primești o notă de securitate, cu ce e de reparat și cum.",
+        "label": "Adresa site-ului",
+        "placeholder": "example.com",
+        "submit": "Verifică",
+        "submitting": "Se verifică",
+        "hint": "Verifică pagina principală. Nu ai nevoie de cont.",
+        "checking": "Se verifică {host}. Poate dura până la 10 secunde.",
+        "done": "{host}: nota {grade}.",
+        "gradeFor": "Nota pentru {host}",
+        "checkedAt": "Verificat la",
+        "movedTo": "Adresa duce la {host}, așa că nota este pentru pagina de acolo.",
+        "errorPage": "Site-ul a răspuns cu eroarea {status}, așa că rezultatul poate descrie o pagină de eroare, nu site-ul real.",
+        "noPage": "Nicio pagină nu a putut fi încărcată în siguranță, așa că s-au făcut doar aceste verificări.",
+        "passed": "Deja în regulă",
+        "header": "Antet de trimis",
+        "results": {
+          "warn": "De îmbunătățit",
+          "fail": "De reparat"
+        },
+        "note": "Citește doar ce trimite pagina principală înainte de conținut. O notă bună nu înlocuiește un audit de securitate. Rezultatele se păstrează 10 minute.",
+        "errors": {
+          "invalid": "Scrie adresa unui site, de exemplu example.com. Adresele IP nu pot fi verificate.",
+          "bot": "Cererea a părut automată și a fost refuzată. Reîncarcă pagina și încearcă din nou.",
+          "limited": "Prea multe verificări. Încearcă din nou {when}.",
+          "limitedNoTime": "Prea multe verificări. Așteaptă câteva minute și încearcă din nou.",
+          "busy": "Sunt prea multe verificări în curs. Încearcă din nou în câteva secunde.",
+          "unreachable": "{host} nu a răspuns. Verifică dacă ai scris corect sau încearcă mai târziu.",
+          "redirects": "{host} redirecționează de prea multe ori sau către o adresă care nu poate fi verificată.",
+          "timeout": "{host} a răspuns prea greu.",
+          "failed": "Verificarea nu a funcționat. Verifică-ți conexiunea și încearcă din nou."
+        },
+        "checks": {
+          "https": {
+            "title": "HTTPS",
+            "warn": "Certificatul expiră {when}. Reînnoiește-l înainte ca browserele să afișeze un avertisment.",
+            "fail": "Site-ul nu funcționează prin https, așa că oricine din aceeași rețea poate citi sau modifica ce văd vizitatorii.",
+            "certificate": "Certificatul este expirat, nu este de încredere sau este făcut pentru altă adresă. Browserele îi avertizează pe vizitatori să nu intre."
+          },
+          "redirect": {
+            "title": "Redirecționare către HTTPS",
+            "fail": "Vizitatorii care ajung prin http rămân acolo. Trimite-i la adresa https."
+          },
+          "hsts": {
+            "title": "Mereu HTTPS (HSTS)",
+            "warn": "Browserele știu să folosească mereu https, dar pentru mai puțin de 180 de zile. Folosește o perioadă mai lungă.",
+            "fail": "Browserele nu știu că trebuie să folosească mereu https, așa că o primă vizită prin http poate fi interceptată."
+          },
+          "csp": {
+            "title": "Content Security Policy",
+            "warn": "Există o politică, dar doar raportează, nu acoperă scripturile sau permite în continuare scripturi inline.",
+            "fail": "Nimic nu limitează ce scripturi pot rula. Începe cu o politică ce doar raportează, pentru că una strictă poate strica site-ul."
+          },
+          "nosniff": {
+            "title": "Ghicirea tipului de fișier",
+            "fail": "Browserele pot ghici tipul fișierelor și pot rula un fișier încărcat ca script."
+          },
+          "framing": {
+            "title": "Afișare în alte site-uri",
+            "fail": "Orice site îl poate afișa pe acesta într-un cadru și îi poate păcăli pe vizitatori să apese pe el."
+          },
+          "referrer": {
+            "title": "Politica referrer",
+            "warn": "Nu este setată nicio politică. Browserele moderne au o valoare implicită sigură, dar cele vechi trimit adrese complete altor site-uri.",
+            "fail": "Politica trimite adrese complete altor site-uri, inclusiv orice informație privată din ele."
+          },
+          "cookies": {
+            "title": "Cookie-uri",
+            "warn": "Unele cookie-uri pot fi citite de scripturi sau nu spun când le pot trimite alte site-uri. Adaugă HttpOnly și SameSite unde se poate.",
+            "fail": "Unele cookie-uri pot fi trimise necriptat. Adaugă Secure la toate."
+          }
+        }
       }
     }
   },
