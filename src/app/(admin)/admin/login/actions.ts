@@ -2,7 +2,7 @@
 
 import { AuthError } from "next-auth";
 
-import { signIn } from "@/lib/auth";
+import { signIn, TooManyLogins } from "@/lib/auth";
 import { loginSchema } from "@/lib/schemas";
 
 export async function login(values: unknown): Promise<{ error: string }> {
@@ -17,6 +17,9 @@ export async function login(values: unknown): Promise<{ error: string }> {
       redirectTo: "/admin",
     });
   } catch (error) {
+    if (error instanceof TooManyLogins) {
+      return { error: "Too many tries. Wait 15 minutes and try again." };
+    }
     if (error instanceof AuthError) {
       return { error: "Email or password is not correct." };
     }

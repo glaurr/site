@@ -12,7 +12,9 @@
 */
 type Window = { count: number; endsAt: number };
 
-export type RateLimit = (key: string) => number;
+export type RateLimit = ((key: string) => number) & {
+  reset: (key: string) => void;
+};
 
 export function createRateLimit({
   limit,
@@ -35,7 +37,7 @@ export function createRateLimit({
     }
   }
 
-  return function secondsToWait(key) {
+  function secondsToWait(key: string) {
     const now = Date.now();
     const current = windows.get(key);
 
@@ -49,7 +51,11 @@ export function createRateLimit({
     if (current.count >= limit) return Math.ceil((current.endsAt - now) / 1000);
     current.count += 1;
     return 0;
-  };
+  }
+
+  return Object.assign(secondsToWait, {
+    reset: (key: string) => void windows.delete(key),
+  });
 }
 
 export function visitorKey(headers: Headers): string {

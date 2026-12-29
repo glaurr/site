@@ -85,6 +85,19 @@
           "fail": "De reparat"
         },
         "note": "Citește doar ce trimite pagina principală înainte de conținut. O notă bună nu înlocuiește un audit de securitate. Rezultatele se păstrează 10 minute.",
+        "account": {
+          "title": "Site-uri salvate",
+          "intro": "Conectează-te ca să salvezi până la 3 site-uri și să le vezi ultima notă când revii.",
+          "signIn": "Conectare cu GitHub",
+          "signOut": "Deconectare",
+          "signedInAs": "Ești conectat cu contul {name}.",
+          "privacy": "Se păstrează doar numele de utilizator și ID-ul tău de GitHub, plus data primei și a ultimei conectări. Adresa de email nu se păstrează.",
+          "errors": {
+            "full": "Toate conturile sunt ocupate momentan. Poți verifica site-uri și fără cont.",
+            "blocked": "Acest cont nu se poate conecta aici.",
+            "failed": "Conectarea a fost anulată sau nu a funcționat. Încearcă din nou."
+          }
+        },
         "errors": {
           "invalid": "Scrie adresa unui site, de exemplu example.com. Adresele IP nu pot fi verificate.",
           "bot": "Cererea a părut automată și a fost refuzată. Reîncarcă pagina și încearcă din nou.",

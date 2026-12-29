@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { getDictionary, getLocale } from "@/lib/dictionaries";
+import { Account } from "./account";
 import { Checker } from "./checker";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,6 +25,10 @@ export default async function SiteCheckerPage() {
       </p>
 
       <Checker lang={lang} labels={labels} />
+
+      <Suspense>
+        <Account lang={lang} labels={labels.account} />
+      </Suspense>
 
       <div className="mt-12 border-t border-rule pt-6 text-sm text-ink-soft">
         <p className="max-w-[64ch]">{labels.note}</p>

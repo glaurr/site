@@ -30,6 +30,16 @@ describe("createRateLimit", () => {
     expect(limit("a")).toBe(60);
   });
 
+  it("forgets one key when asked, and only that one", () => {
+    const limit = createRateLimit({ limit: 1, windowMs: 60_000 });
+
+    limit("a");
+    limit("b");
+    limit.reset("a");
+    expect(limit("a")).toBe(0);
+    expect(limit("b")).toBe(60);
+  });
+
   it("drops the oldest key when full, and keeps the rest", () => {
     const limit = createRateLimit({ limit: 1, windowMs: 60_000, maxKeys: 2 });
 

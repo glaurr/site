@@ -60,3 +60,12 @@ model SiteContent {
   value     String   @db.Text
   updatedAt DateTime @updatedAt
 }
+
+// Someone who signed in with GitHub. Known by GitHub's number, because usernames can change.
+model Visitor {
+  githubId     String    @id
+  username     String
+  createdAt    DateTime  @default(now())
+  lastSignInAt DateTime  @default(now())
+  blockedAt    DateTime?
+}

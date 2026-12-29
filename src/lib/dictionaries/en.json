@@ -85,6 +85,19 @@
           "fail": "Fix"
         },
         "note": "Reads only what the home page sends before its content. A good grade is not a full security audit. Results are kept for 10 minutes.",
+        "account": {
+          "title": "Saved sites",
+          "intro": "Sign in to save up to 3 sites and see their latest grade when you come back.",
+          "signIn": "Sign in with GitHub",
+          "signOut": "Sign out",
+          "signedInAs": "Signed in as {name}.",
+          "privacy": "Only your GitHub username, your GitHub ID and your first and latest sign-in dates are stored. Your email is not.",
+          "errors": {
+            "full": "All accounts are taken for now. You can still check sites without one.",
+            "blocked": "This account can't sign in here.",
+            "failed": "Signing in was cancelled or did not work. Try again."
+          }
+        },
         "errors": {
           "invalid": "Enter a website address, such as example.com. IP addresses can't be checked.",
           "bot": "This looked like an automated request, so it was refused. Reload the page and try again.",
