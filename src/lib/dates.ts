@@ -17,3 +17,12 @@ export function formatPeriod(
 
   return `${format.format(start)} — ${end ? format.format(end) : presentLabel}`;
 }
+
+export function formatTime(iso: string, lang: Locale): string {
+  return new Intl.DateTimeFormat(lang === "ro" ? "ro-RO" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(iso));
+}

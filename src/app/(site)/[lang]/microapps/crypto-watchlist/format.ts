@@ -21,12 +21,3 @@ export function formatChange(percent: number, lang: Locale): string {
     maximumFractionDigits: 2,
   }).format(percent / 100);
 }
-
-export function formatTime(iso: string, lang: Locale): string {
-  return new Intl.DateTimeFormat(intlLocale[lang], {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(iso));
-}

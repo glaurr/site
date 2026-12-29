@@ -12,4 +12,5 @@ type Microapp = {
 
 export const microapps: Microapp[] = [
   { slug: "crypto-watchlist", key: "cryptoWatchlist" },
+  { slug: "site-checker", key: "siteChecker" },
 ];
